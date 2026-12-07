@@ -57,7 +57,7 @@ pipeline {
               ],
               dotNetAnalysis: [
                 enable: true,
-                entrypointStrategy: 'DOTNET_MAIN',
+                entrypointStrategy: 'CONCRETE',
                 namespaces: [
                   [namespace: 'UmbracoTestApp']
                 ]
