@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.sonatype.examples.monorepo</groupId>
+    <artifactId>reachability-monorepo</artifactId>
+    <version>1-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>dotnet-project</artifactId>
+  <name>${project.groupId}:${project.artifactId}</name>
+  <packaging>pom</packaging>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-clean-plugin</artifactId>
+        <configuration>
+          <filesets>
+            <fileset>
+              <directory>${project.basedir}/UmbracoTestApp/bin</directory>
+            </fileset>
+            <fileset>
+              <directory>${project.basedir}/UmbracoTestApp/obj</directory>
+            </fileset>
+          </filesets>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>dotnet-restore</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>${dotnet.executable}</executable>
+              <workingDirectory>${project.basedir}/UmbracoTestApp</workingDirectory>
+              <arguments>
+                <argument>restore</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <!-- Output: UmbracoTestApp/bin/${dotnet.configuration}/net8.0 (contains all assemblies; scan target) -->
+          <execution>
+            <id>dotnet-build</id>
+            <phase>compile</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>${dotnet.executable}</executable>
+              <workingDirectory>${project.basedir}/UmbracoTestApp</workingDirectory>
+              <arguments>
+                <argument>build</argument>
+                <argument>--no-restore</argument>
+                <argument>--configuration</argument>
+                <argument>${dotnet.configuration}</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

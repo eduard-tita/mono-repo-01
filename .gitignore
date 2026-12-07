@@ -1,0 +1,11 @@
+target/
+node_modules/
+bin/
+obj/
+.idea/
+*.log
+*.zip
+/evidence-*.json
+/reachability-result*.json
+/policy-result*.json
+.DS_Store
