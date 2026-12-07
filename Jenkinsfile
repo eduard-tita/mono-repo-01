@@ -34,7 +34,7 @@ pipeline {
             iqScanPatterns: [
               [scanPattern: 'java-project/target/java-project-*-dist.zip'],
               [scanPattern: 'js-project/package-lock.json'],
-              [scanPattern: 'dotnet-project/UmbracoTestApp/bin/Debug/net8.0/**']
+              [scanPattern: 'dotnet-project/UmbracoTestApp/bin/Debug/net8.0/*.dll']
             ],
             reachability: [
               logLevel: 'INFO',
