@@ -54,13 +54,6 @@ pipeline {
                 sourceFiles: [
                   [pattern: 'index.js']
                 ]
-              ],
-              dotNetAnalysis: [
-                enable: true,
-                entrypointStrategy: 'DOTNET_MAIN',
-                namespaces: [
-                  [namespace: 'UmbracoTestApp']
-                ]
               ]
             ]
           )
